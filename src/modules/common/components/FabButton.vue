@@ -17,6 +17,9 @@ defineEmits(['click']);
 </script>
 
 <style scoped>
+@import 'tailwindcss';
+@plugin "daisyui";
+
 .top-left {
   @apply top-10 left-10;
 }
