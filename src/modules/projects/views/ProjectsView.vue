@@ -30,18 +30,46 @@
     sub-title="Dale un nombre único a tu proyecto"
   />
 
+  <CustomModal :open="customModalOpen">
+    <template #header>
+      <h1 class="text-3xl">Titulo del modal</h1>
+    </template>
+
+    <template #body>
+      <p>
+        Lorem ipsum dolor sit, amet consectetur adipisicing elit. Harum ad rerum quos provident,
+        nostrum labore dignissimos autem odio debitis voluptate corrupti obcaecati magni recusandae
+        similique tempore dolorem, consequatur nulla amet?
+      </p>
+    </template>
+
+    <template #footer>
+      <div class="flex justify-end">
+        <button @click="customModalOpen = false" class="btn mr-4">Close</button>
+        <button @click="customModalOpen = false" class="btn btn-primary">Aceptar</button>
+      </div>
+    </template>
+  </CustomModal>
+
   <FabButton @click="modalOpen = true">
     <AddCircle />
+  </FabButton>
+
+  <FabButton @click="customModalOpen = true" position="bottom-left">
+    <ModalIcon />
   </FabButton>
 </template>
 
 <script lang="ts" setup>
+import CustomModal from '@/modules/common/components/CustomModal.vue';
 import FabButton from '@/modules/common/components/FabButton.vue';
 import InputModal from '@/modules/common/components/InputModal.vue';
 import AddCircle from '@/modules/common/icons/AddCircle.vue';
+import ModalIcon from '@/modules/common/icons/ModalIcon.vue';
 import { ref } from 'vue';
 
 const modalOpen = ref(false);
+const customModalOpen = ref(false);
 
 const onNewValue = (projectName: string) => {
   console.log({ projectName });
