@@ -31,7 +31,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ref, watch } from 'vue';
+import { nextTick, ref, watch } from 'vue';
 
 interface Props {
   open: boolean;
@@ -50,11 +50,15 @@ const emits = defineEmits<{
 const inputValue = ref('');
 const inputRef = ref<HTMLInputElement | null>(null);
 
-watch(props, ({ open }) => {
-  if (open) {
-    inputRef.value?.focus();
-  }
-});
+watch(
+  () => props.open,
+  async (open) => {
+    if (open) {
+      await nextTick();
+      inputRef.value?.focus();
+    }
+  },
+);
 
 const submitValue = () => {
   if (!inputValue.value) {
